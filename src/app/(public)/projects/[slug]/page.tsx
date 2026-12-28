@@ -1,3 +1,4 @@
+import { ProjectPanelGallery } from "@/components/public/project-panel-gallery";
 import { ContentImage } from "@/components/public/content-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -93,6 +94,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         )}
       </header>
       {project.image && <div className="mb-5"><ContentImage src={project.image.src} alt={project.image.alt}/></div>}
+      <ProjectPanelGallery slug={project.slug} />
       <div className="grid gap-6 md:grid-cols-2">
         {[
           { title: "Problem", text: project.problem },
