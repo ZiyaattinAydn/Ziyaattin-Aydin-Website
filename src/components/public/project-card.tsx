@@ -1,3 +1,4 @@
+import { getPanelGallery } from "@/features/public/content/panel-galleries";
 import { ContentImage } from "@/components/public/content-image";
 import Link from "next/link";
 import type { ProjectSummary } from "@/features/public/content/model";
@@ -37,7 +38,7 @@ export function ProjectCard({ project }: { project: ProjectSummary }) {
         href={"/projects/" + project.slug}
         className="mt-5 inline-flex items-center justify-between gap-4 border-t border-[var(--border)] pt-5 text-sm font-semibold"
       >
-        Projeyi incele
+        {getPanelGallery(project.slug) ? "Projeyi ve yönetim panelini incele" : "Projeyi incele"}
         <span
           aria-hidden="true"
           className="text-[var(--accent)] transition-transform group-hover:translate-x-1"
